@@ -1,0 +1,18 @@
+[build-system]
+requires = ["setuptools"]
+build-backend = "setuptools.build_meta"
+
+[project]
+name = "ab_test"
+version = "0.1.0"
+description = "Online store: hypothesis prioritization (ICE and RICE) and A/B test analysis"
+requires-python = ">=3.10"
+
+[tool.setuptools.packages.find]
+where = ["pipeline/src"]
+
+[tool.kedro]
+package_name = "ab_test"
+project_name = "Online Store A/B Test"
+kedro_init_version = "1.8.0"
+source_dir = "pipeline/src"

@@ -1,0 +1,20 @@
+# Raw data
+hypotheses_raw:
+  type: pandas.CSVDataset
+  filepath: data/hypotheses_us.csv
+  load_args:
+    sep: ";"
+
+orders_raw:
+  type: pandas.CSVDataset
+  filepath: data/orders_us.csv
+  load_args:
+    parse_dates: [date]
+
+visits_raw:
+  type: pandas.CSVDataset
+  filepath: data/visits_us.csv
+  load_args:
+    parse_dates: [date]
+
+# Tables made by the pipeline go to data/results
