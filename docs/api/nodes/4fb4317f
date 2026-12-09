@@ -1,0 +1,12 @@
+{
+  "type": "pandas.csv_dataset.CSVDataset",
+  "filepath": "/home/claude/repo/data/results/anomalous_users.csv",
+  "run_command": "kedro run --to-outputs=anomalous_users",
+  "preview": null,
+  "preview_type": null,
+  "stats": {
+    "rows": 16,
+    "columns": 2,
+    "file_size": 445
+  }
+}

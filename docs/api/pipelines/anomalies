@@ -1,0 +1,152 @@
+{
+  "nodes": [
+    {
+      "id": "41ad8e34",
+      "name": "orders_clean",
+      "tags": [],
+      "pipelines": [
+        "anomalies",
+        "statistical_tests",
+        "data_processing",
+        "cumulative",
+        "__default__"
+      ],
+      "type": "data",
+      "modular_pipelines": null,
+      "node_extras": {
+        "stats": {
+          "rows": 1016,
+          "columns": 5
+        },
+        "styles": null
+      },
+      "layer": null,
+      "dataset_type": "io.memory_dataset.MemoryDataset"
+    },
+    {
+      "id": "525b73ef",
+      "name": "find_anomalies",
+      "tags": [],
+      "pipelines": [
+        "anomalies",
+        "__default__"
+      ],
+      "type": "task",
+      "modular_pipelines": null,
+      "node_extras": null,
+      "parameters": {
+        "anomaly_percentile": 99
+      },
+      "full_name": "find_anomalies"
+    },
+    {
+      "id": "dd40af24",
+      "name": "params:anomaly_percentile",
+      "tags": [],
+      "pipelines": [
+        "anomalies",
+        "__default__"
+      ],
+      "type": "parameters",
+      "modular_pipelines": null,
+      "node_extras": null,
+      "layer": null,
+      "dataset_type": null
+    },
+    {
+      "id": "4fb4317f",
+      "name": "anomalous_users",
+      "tags": [],
+      "pipelines": [
+        "anomalies",
+        "__default__",
+        "statistical_tests"
+      ],
+      "type": "data",
+      "modular_pipelines": null,
+      "node_extras": {
+        "stats": {
+          "rows": 16,
+          "columns": 2,
+          "file_size": 445
+        },
+        "styles": null
+      },
+      "layer": null,
+      "dataset_type": "pandas.csv_dataset.CSVDataset"
+    }
+  ],
+  "edges": [
+    {
+      "source": "41ad8e34",
+      "target": "525b73ef"
+    },
+    {
+      "source": "525b73ef",
+      "target": "4fb4317f"
+    },
+    {
+      "source": "dd40af24",
+      "target": "525b73ef"
+    }
+  ],
+  "layers": [],
+  "tags": [],
+  "pipelines": [
+    {
+      "id": "__default__",
+      "name": "__default__"
+    },
+    {
+      "id": "anomalies",
+      "name": "anomalies"
+    },
+    {
+      "id": "prioritization",
+      "name": "prioritization"
+    },
+    {
+      "id": "statistical_tests",
+      "name": "statistical_tests"
+    },
+    {
+      "id": "data_processing",
+      "name": "data_processing"
+    },
+    {
+      "id": "cumulative",
+      "name": "cumulative"
+    }
+  ],
+  "modular_pipelines": {
+    "__root__": {
+      "id": "__root__",
+      "name": "__root__",
+      "inputs": [],
+      "outputs": [],
+      "children": [
+        {
+          "id": "41ad8e34",
+          "type": "data"
+        },
+        {
+          "id": "525b73ef",
+          "type": "task"
+        },
+        {
+          "id": "4fb4317f",
+          "type": "data"
+        },
+        {
+          "id": "dd40af24",
+          "type": "parameters"
+        },
+        {
+          "id": "dd40af24",
+          "type": "data"
+        }
+      ]
+    }
+  },
+  "selected_pipeline": "anomalies"
+}

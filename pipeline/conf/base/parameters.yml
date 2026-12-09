@@ -1,2 +1,5 @@
 # Significance level of the tests
 alpha: 0.05
+
+# Users above this percentile (orders per user or order value) are anomalies
+anomaly_percentile: 99

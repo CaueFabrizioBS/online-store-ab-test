@@ -1,0 +1,13 @@
+{
+  "code": "def rank_hypotheses(hypotheses: pd.DataFrame) -> pd.DataFrame:\n    hypotheses = hypotheses.copy()\n    hypotheses.columns = hypotheses.columns.str.lower()\n\n    hypotheses['ice'] = hypotheses['impact'] * hypotheses['confidence'] / hypotheses['effort']\n    hypotheses['rice'] = hypotheses['reach'] * hypotheses['ice']\n    hypotheses['ice_rank'] = hypotheses['ice'].rank(ascending=False, method='first').astype(int)\n    hypotheses['rice_rank'] = hypotheses['rice'].rank(ascending=False, method='first').astype(int)\n\n    return hypotheses.sort_values('rice_rank').round(2)\n",
+  "filepath": "repo/pipeline/src/ab_test/pipelines/prioritization/nodes.py",
+  "parameters": {},
+  "run_command": "kedro run --to-nodes='rank_hypotheses'",
+  "inputs": [
+    "hypotheses_raw"
+  ],
+  "outputs": [
+    "hypotheses_ranked"
+  ],
+  "preview": null
+}

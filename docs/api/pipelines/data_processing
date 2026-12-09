@@ -1,0 +1,123 @@
+{
+  "nodes": [
+    {
+      "id": "95075d08",
+      "name": "clean_orders",
+      "tags": [],
+      "pipelines": [
+        "__default__",
+        "data_processing"
+      ],
+      "type": "task",
+      "modular_pipelines": null,
+      "node_extras": null,
+      "parameters": {},
+      "full_name": "clean_orders"
+    },
+    {
+      "id": "8db6e878",
+      "name": "orders_raw",
+      "tags": [],
+      "pipelines": [
+        "__default__",
+        "data_processing"
+      ],
+      "type": "data",
+      "modular_pipelines": null,
+      "node_extras": {
+        "stats": {
+          "rows": 1197,
+          "columns": 5,
+          "file_size": 48854
+        },
+        "styles": null
+      },
+      "layer": null,
+      "dataset_type": "pandas.csv_dataset.CSVDataset"
+    },
+    {
+      "id": "41ad8e34",
+      "name": "orders_clean",
+      "tags": [],
+      "pipelines": [
+        "anomalies",
+        "statistical_tests",
+        "data_processing",
+        "cumulative",
+        "__default__"
+      ],
+      "type": "data",
+      "modular_pipelines": null,
+      "node_extras": {
+        "stats": {
+          "rows": 1016,
+          "columns": 5
+        },
+        "styles": null
+      },
+      "layer": null,
+      "dataset_type": "io.memory_dataset.MemoryDataset"
+    }
+  ],
+  "edges": [
+    {
+      "source": "8db6e878",
+      "target": "95075d08"
+    },
+    {
+      "source": "95075d08",
+      "target": "41ad8e34"
+    }
+  ],
+  "layers": [],
+  "tags": [],
+  "pipelines": [
+    {
+      "id": "__default__",
+      "name": "__default__"
+    },
+    {
+      "id": "anomalies",
+      "name": "anomalies"
+    },
+    {
+      "id": "prioritization",
+      "name": "prioritization"
+    },
+    {
+      "id": "statistical_tests",
+      "name": "statistical_tests"
+    },
+    {
+      "id": "data_processing",
+      "name": "data_processing"
+    },
+    {
+      "id": "cumulative",
+      "name": "cumulative"
+    }
+  ],
+  "modular_pipelines": {
+    "__root__": {
+      "id": "__root__",
+      "name": "__root__",
+      "inputs": [],
+      "outputs": [],
+      "children": [
+        {
+          "id": "41ad8e34",
+          "type": "data"
+        },
+        {
+          "id": "8db6e878",
+          "type": "data"
+        },
+        {
+          "id": "95075d08",
+          "type": "task"
+        }
+      ]
+    }
+  },
+  "selected_pipeline": "data_processing"
+}

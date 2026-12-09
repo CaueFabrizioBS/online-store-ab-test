@@ -1,0 +1,12 @@
+{
+  "type": "pandas.csv_dataset.CSVDataset",
+  "filepath": "/home/claude/repo/data/results/revenue_per_visit.csv",
+  "run_command": "kedro run --to-outputs=revenue_per_visit",
+  "preview": null,
+  "preview_type": null,
+  "stats": {
+    "rows": 2,
+    "columns": 2,
+    "file_size": 33
+  }
+}

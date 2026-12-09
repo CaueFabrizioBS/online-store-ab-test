@@ -1,0 +1,153 @@
+{
+  "nodes": [
+    {
+      "id": "41ad8e34",
+      "name": "orders_clean",
+      "tags": [],
+      "pipelines": [
+        "anomalies",
+        "statistical_tests",
+        "data_processing",
+        "cumulative",
+        "__default__"
+      ],
+      "type": "data",
+      "modular_pipelines": null,
+      "node_extras": {
+        "stats": {
+          "rows": 1016,
+          "columns": 5
+        },
+        "styles": null
+      },
+      "layer": null,
+      "dataset_type": "io.memory_dataset.MemoryDataset"
+    },
+    {
+      "id": "c6caca45",
+      "name": "cumulative_metrics",
+      "tags": [],
+      "pipelines": [
+        "__default__",
+        "cumulative"
+      ],
+      "type": "task",
+      "modular_pipelines": null,
+      "node_extras": null,
+      "parameters": {},
+      "full_name": "cumulative_metrics"
+    },
+    {
+      "id": "f9a2bad6",
+      "name": "visits_raw",
+      "tags": [],
+      "pipelines": [
+        "__default__",
+        "statistical_tests",
+        "cumulative"
+      ],
+      "type": "data",
+      "modular_pipelines": null,
+      "node_extras": {
+        "stats": {
+          "rows": 62,
+          "columns": 3,
+          "file_size": 1133
+        },
+        "styles": null
+      },
+      "layer": null,
+      "dataset_type": "pandas.csv_dataset.CSVDataset"
+    },
+    {
+      "id": "038b1251",
+      "name": "cumulative_by_day",
+      "tags": [],
+      "pipelines": [
+        "__default__",
+        "cumulative"
+      ],
+      "type": "data",
+      "modular_pipelines": null,
+      "node_extras": {
+        "stats": {
+          "rows": 62,
+          "columns": 7,
+          "file_size": 4749
+        },
+        "styles": null
+      },
+      "layer": null,
+      "dataset_type": "pandas.csv_dataset.CSVDataset"
+    }
+  ],
+  "edges": [
+    {
+      "source": "c6caca45",
+      "target": "038b1251"
+    },
+    {
+      "source": "41ad8e34",
+      "target": "c6caca45"
+    },
+    {
+      "source": "f9a2bad6",
+      "target": "c6caca45"
+    }
+  ],
+  "layers": [],
+  "tags": [],
+  "pipelines": [
+    {
+      "id": "__default__",
+      "name": "__default__"
+    },
+    {
+      "id": "anomalies",
+      "name": "anomalies"
+    },
+    {
+      "id": "prioritization",
+      "name": "prioritization"
+    },
+    {
+      "id": "statistical_tests",
+      "name": "statistical_tests"
+    },
+    {
+      "id": "data_processing",
+      "name": "data_processing"
+    },
+    {
+      "id": "cumulative",
+      "name": "cumulative"
+    }
+  ],
+  "modular_pipelines": {
+    "__root__": {
+      "id": "__root__",
+      "name": "__root__",
+      "inputs": [],
+      "outputs": [],
+      "children": [
+        {
+          "id": "41ad8e34",
+          "type": "data"
+        },
+        {
+          "id": "c6caca45",
+          "type": "task"
+        },
+        {
+          "id": "038b1251",
+          "type": "data"
+        },
+        {
+          "id": "f9a2bad6",
+          "type": "data"
+        }
+      ]
+    }
+  },
+  "selected_pipeline": "cumulative"
+}

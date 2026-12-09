@@ -1,0 +1,5 @@
+metric,data,p_value,b_vs_a,significant
+conversion,raw,0.011,0.16,True
+average order size,raw,0.8622,0.278,False
+conversion,filtered,0.007,0.189,True
+average order size,filtered,0.822,-0.032,False

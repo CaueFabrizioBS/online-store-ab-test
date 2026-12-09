@@ -1,0 +1,12 @@
+{
+  "type": "pandas.csv_dataset.CSVDataset",
+  "filepath": "/home/claude/repo/data/results/test_results.csv",
+  "run_command": "kedro run --to-outputs=test_results",
+  "preview": null,
+  "preview_type": null,
+  "stats": {
+    "rows": 4,
+    "columns": 5,
+    "file_size": 196
+  }
+}

@@ -1,0 +1,110 @@
+{
+  "nodes": {
+    "95075d08": {
+      "duration": 1.2729313419999926,
+      "status": "success",
+      "error": null
+    },
+    "a7b462ad": {
+      "duration": 0.008578874999983555,
+      "status": "success",
+      "error": null
+    },
+    "c6caca45": {
+      "duration": 0.03570620600001462,
+      "status": "success",
+      "error": null
+    },
+    "525b73ef": {
+      "duration": 0.00909552099997768,
+      "status": "success",
+      "error": null
+    },
+    "162075b9": {
+      "duration": 0.00667967600000452,
+      "status": "success",
+      "error": null
+    },
+    "fb3d271a": {
+      "duration": 0.019382998000025964,
+      "status": "success",
+      "error": null
+    }
+  },
+  "datasets": {
+    "8db6e878": {
+      "name": "orders_raw",
+      "size": 48854,
+      "status": "success",
+      "error": null
+    },
+    "41ad8e34": {
+      "name": "orders_clean",
+      "size": 0,
+      "status": "success",
+      "error": null
+    },
+    "485ba94b": {
+      "name": "hypotheses_raw",
+      "size": 888,
+      "status": "success",
+      "error": null
+    },
+    "4a062809": {
+      "name": "hypotheses_ranked",
+      "size": 1028,
+      "status": "success",
+      "error": null
+    },
+    "f9a2bad6": {
+      "name": "visits_raw",
+      "size": 1133,
+      "status": "success",
+      "error": null
+    },
+    "038b1251": {
+      "name": "cumulative_by_day",
+      "size": 4749,
+      "status": "success",
+      "error": null
+    },
+    "dd40af24": {
+      "name": "params:anomaly_percentile",
+      "size": 0,
+      "status": "success",
+      "error": null
+    },
+    "4fb4317f": {
+      "name": "anomalous_users",
+      "size": 445,
+      "status": "success",
+      "error": null
+    },
+    "4e4238e6": {
+      "name": "revenue_per_visit",
+      "size": 33,
+      "status": "success",
+      "error": null
+    },
+    "b9e49ae5": {
+      "name": "params:alpha",
+      "size": 0,
+      "status": "success",
+      "error": null
+    },
+    "cfa8a534": {
+      "name": "test_results",
+      "size": 196,
+      "status": "success",
+      "error": null
+    }
+  },
+  "pipeline": {
+    "run_id": "415357f5-8fe0-476d-8412-39d8a95faf0d",
+    "start_time": "2026-12-09T03:18:13.831519+00:00",
+    "end_time": "2026-12-09T03:18:15.254440+00:00",
+    "duration": 1.422921,
+    "status": "success",
+    "error": null
+  }
+}

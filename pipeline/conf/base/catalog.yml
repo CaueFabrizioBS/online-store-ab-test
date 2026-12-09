@@ -17,4 +17,33 @@ visits_raw:
   load_args:
     parse_dates: [date]
 
-# Tables made by the pipeline go to data/results
+# Tables made by the pipeline
+hypotheses_ranked:
+  type: pandas.CSVDataset
+  filepath: data/results/hypotheses_ranked.csv
+  save_args:
+    index: False
+
+cumulative_by_day:
+  type: pandas.CSVDataset
+  filepath: data/results/cumulative_by_day.csv
+  save_args:
+    index: False
+
+anomalous_users:
+  type: pandas.CSVDataset
+  filepath: data/results/anomalous_users.csv
+  save_args:
+    index: False
+
+test_results:
+  type: pandas.CSVDataset
+  filepath: data/results/test_results.csv
+  save_args:
+    index: False
+
+revenue_per_visit:
+  type: pandas.CSVDataset
+  filepath: data/results/revenue_per_visit.csv
+  save_args:
+    index_label: group

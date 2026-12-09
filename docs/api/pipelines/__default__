@@ -1,0 +1,513 @@
+{
+  "nodes": [
+    {
+      "id": "95075d08",
+      "name": "clean_orders",
+      "tags": [],
+      "pipelines": [
+        "__default__",
+        "data_processing"
+      ],
+      "type": "task",
+      "modular_pipelines": null,
+      "node_extras": null,
+      "parameters": {},
+      "full_name": "clean_orders"
+    },
+    {
+      "id": "8db6e878",
+      "name": "orders_raw",
+      "tags": [],
+      "pipelines": [
+        "__default__",
+        "data_processing"
+      ],
+      "type": "data",
+      "modular_pipelines": null,
+      "node_extras": {
+        "stats": {
+          "rows": 1197,
+          "columns": 5,
+          "file_size": 48854
+        },
+        "styles": null
+      },
+      "layer": null,
+      "dataset_type": "pandas.csv_dataset.CSVDataset"
+    },
+    {
+      "id": "41ad8e34",
+      "name": "orders_clean",
+      "tags": [],
+      "pipelines": [
+        "anomalies",
+        "statistical_tests",
+        "data_processing",
+        "cumulative",
+        "__default__"
+      ],
+      "type": "data",
+      "modular_pipelines": null,
+      "node_extras": {
+        "stats": {
+          "rows": 1016,
+          "columns": 5
+        },
+        "styles": null
+      },
+      "layer": null,
+      "dataset_type": "io.memory_dataset.MemoryDataset"
+    },
+    {
+      "id": "a7b462ad",
+      "name": "rank_hypotheses",
+      "tags": [],
+      "pipelines": [
+        "__default__",
+        "prioritization"
+      ],
+      "type": "task",
+      "modular_pipelines": null,
+      "node_extras": null,
+      "parameters": {},
+      "full_name": "rank_hypotheses"
+    },
+    {
+      "id": "485ba94b",
+      "name": "hypotheses_raw",
+      "tags": [],
+      "pipelines": [
+        "__default__",
+        "prioritization"
+      ],
+      "type": "data",
+      "modular_pipelines": null,
+      "node_extras": {
+        "stats": {
+          "rows": 9,
+          "columns": 5,
+          "file_size": 888
+        },
+        "styles": null
+      },
+      "layer": null,
+      "dataset_type": "pandas.csv_dataset.CSVDataset"
+    },
+    {
+      "id": "4a062809",
+      "name": "hypotheses_ranked",
+      "tags": [],
+      "pipelines": [
+        "__default__",
+        "prioritization"
+      ],
+      "type": "data",
+      "modular_pipelines": null,
+      "node_extras": {
+        "stats": {
+          "rows": 9,
+          "columns": 9,
+          "file_size": 1028
+        },
+        "styles": null
+      },
+      "layer": null,
+      "dataset_type": "pandas.csv_dataset.CSVDataset"
+    },
+    {
+      "id": "c6caca45",
+      "name": "cumulative_metrics",
+      "tags": [],
+      "pipelines": [
+        "__default__",
+        "cumulative"
+      ],
+      "type": "task",
+      "modular_pipelines": null,
+      "node_extras": null,
+      "parameters": {},
+      "full_name": "cumulative_metrics"
+    },
+    {
+      "id": "f9a2bad6",
+      "name": "visits_raw",
+      "tags": [],
+      "pipelines": [
+        "__default__",
+        "statistical_tests",
+        "cumulative"
+      ],
+      "type": "data",
+      "modular_pipelines": null,
+      "node_extras": {
+        "stats": {
+          "rows": 62,
+          "columns": 3,
+          "file_size": 1133
+        },
+        "styles": null
+      },
+      "layer": null,
+      "dataset_type": "pandas.csv_dataset.CSVDataset"
+    },
+    {
+      "id": "038b1251",
+      "name": "cumulative_by_day",
+      "tags": [],
+      "pipelines": [
+        "__default__",
+        "cumulative"
+      ],
+      "type": "data",
+      "modular_pipelines": null,
+      "node_extras": {
+        "stats": {
+          "rows": 62,
+          "columns": 7,
+          "file_size": 4749
+        },
+        "styles": null
+      },
+      "layer": null,
+      "dataset_type": "pandas.csv_dataset.CSVDataset"
+    },
+    {
+      "id": "525b73ef",
+      "name": "find_anomalies",
+      "tags": [],
+      "pipelines": [
+        "anomalies",
+        "__default__"
+      ],
+      "type": "task",
+      "modular_pipelines": null,
+      "node_extras": null,
+      "parameters": {
+        "anomaly_percentile": 99
+      },
+      "full_name": "find_anomalies"
+    },
+    {
+      "id": "dd40af24",
+      "name": "params:anomaly_percentile",
+      "tags": [],
+      "pipelines": [
+        "anomalies",
+        "__default__"
+      ],
+      "type": "parameters",
+      "modular_pipelines": null,
+      "node_extras": null,
+      "layer": null,
+      "dataset_type": null
+    },
+    {
+      "id": "4fb4317f",
+      "name": "anomalous_users",
+      "tags": [],
+      "pipelines": [
+        "anomalies",
+        "__default__",
+        "statistical_tests"
+      ],
+      "type": "data",
+      "modular_pipelines": null,
+      "node_extras": {
+        "stats": {
+          "rows": 16,
+          "columns": 2,
+          "file_size": 445
+        },
+        "styles": null
+      },
+      "layer": null,
+      "dataset_type": "pandas.csv_dataset.CSVDataset"
+    },
+    {
+      "id": "162075b9",
+      "name": "revenue_per_visit",
+      "tags": [],
+      "pipelines": [
+        "__default__",
+        "statistical_tests"
+      ],
+      "type": "task",
+      "modular_pipelines": null,
+      "node_extras": {
+        "stats": {
+          "rows": 2,
+          "columns": 2,
+          "file_size": 33
+        },
+        "styles": null
+      },
+      "parameters": {},
+      "full_name": "revenue_per_visit"
+    },
+    {
+      "id": "4e4238e6",
+      "name": "revenue_per_visit",
+      "tags": [],
+      "pipelines": [
+        "__default__",
+        "statistical_tests"
+      ],
+      "type": "data",
+      "modular_pipelines": null,
+      "node_extras": {
+        "stats": {
+          "rows": 2,
+          "columns": 2,
+          "file_size": 33
+        },
+        "styles": null
+      },
+      "layer": null,
+      "dataset_type": "pandas.csv_dataset.CSVDataset"
+    },
+    {
+      "id": "fb3d271a",
+      "name": "run_tests",
+      "tags": [],
+      "pipelines": [
+        "__default__",
+        "statistical_tests"
+      ],
+      "type": "task",
+      "modular_pipelines": null,
+      "node_extras": null,
+      "parameters": {
+        "alpha": 0.05
+      },
+      "full_name": "run_tests"
+    },
+    {
+      "id": "b9e49ae5",
+      "name": "params:alpha",
+      "tags": [],
+      "pipelines": [
+        "__default__",
+        "statistical_tests"
+      ],
+      "type": "parameters",
+      "modular_pipelines": null,
+      "node_extras": null,
+      "layer": null,
+      "dataset_type": null
+    },
+    {
+      "id": "cfa8a534",
+      "name": "test_results",
+      "tags": [],
+      "pipelines": [
+        "__default__",
+        "statistical_tests"
+      ],
+      "type": "data",
+      "modular_pipelines": null,
+      "node_extras": {
+        "stats": {
+          "rows": 4,
+          "columns": 5,
+          "file_size": 196
+        },
+        "styles": null
+      },
+      "layer": null,
+      "dataset_type": "pandas.csv_dataset.CSVDataset"
+    }
+  ],
+  "edges": [
+    {
+      "source": "41ad8e34",
+      "target": "fb3d271a"
+    },
+    {
+      "source": "f9a2bad6",
+      "target": "fb3d271a"
+    },
+    {
+      "source": "162075b9",
+      "target": "4e4238e6"
+    },
+    {
+      "source": "4fb4317f",
+      "target": "fb3d271a"
+    },
+    {
+      "source": "fb3d271a",
+      "target": "cfa8a534"
+    },
+    {
+      "source": "41ad8e34",
+      "target": "c6caca45"
+    },
+    {
+      "source": "f9a2bad6",
+      "target": "c6caca45"
+    },
+    {
+      "source": "41ad8e34",
+      "target": "162075b9"
+    },
+    {
+      "source": "dd40af24",
+      "target": "525b73ef"
+    },
+    {
+      "source": "b9e49ae5",
+      "target": "fb3d271a"
+    },
+    {
+      "source": "41ad8e34",
+      "target": "525b73ef"
+    },
+    {
+      "source": "c6caca45",
+      "target": "038b1251"
+    },
+    {
+      "source": "f9a2bad6",
+      "target": "162075b9"
+    },
+    {
+      "source": "525b73ef",
+      "target": "4fb4317f"
+    },
+    {
+      "source": "8db6e878",
+      "target": "95075d08"
+    },
+    {
+      "source": "485ba94b",
+      "target": "a7b462ad"
+    },
+    {
+      "source": "4fb4317f",
+      "target": "162075b9"
+    },
+    {
+      "source": "95075d08",
+      "target": "41ad8e34"
+    },
+    {
+      "source": "a7b462ad",
+      "target": "4a062809"
+    }
+  ],
+  "layers": [],
+  "tags": [],
+  "pipelines": [
+    {
+      "id": "__default__",
+      "name": "__default__"
+    },
+    {
+      "id": "anomalies",
+      "name": "anomalies"
+    },
+    {
+      "id": "prioritization",
+      "name": "prioritization"
+    },
+    {
+      "id": "statistical_tests",
+      "name": "statistical_tests"
+    },
+    {
+      "id": "data_processing",
+      "name": "data_processing"
+    },
+    {
+      "id": "cumulative",
+      "name": "cumulative"
+    }
+  ],
+  "modular_pipelines": {
+    "__root__": {
+      "id": "__root__",
+      "name": "__root__",
+      "inputs": [],
+      "outputs": [],
+      "children": [
+        {
+          "id": "cfa8a534",
+          "type": "data"
+        },
+        {
+          "id": "8db6e878",
+          "type": "data"
+        },
+        {
+          "id": "a7b462ad",
+          "type": "task"
+        },
+        {
+          "id": "95075d08",
+          "type": "task"
+        },
+        {
+          "id": "4e4238e6",
+          "type": "data"
+        },
+        {
+          "id": "162075b9",
+          "type": "task"
+        },
+        {
+          "id": "4a062809",
+          "type": "data"
+        },
+        {
+          "id": "b9e49ae5",
+          "type": "data"
+        },
+        {
+          "id": "c6caca45",
+          "type": "task"
+        },
+        {
+          "id": "b9e49ae5",
+          "type": "parameters"
+        },
+        {
+          "id": "485ba94b",
+          "type": "data"
+        },
+        {
+          "id": "038b1251",
+          "type": "data"
+        },
+        {
+          "id": "dd40af24",
+          "type": "data"
+        },
+        {
+          "id": "41ad8e34",
+          "type": "data"
+        },
+        {
+          "id": "f9a2bad6",
+          "type": "data"
+        },
+        {
+          "id": "fb3d271a",
+          "type": "task"
+        },
+        {
+          "id": "525b73ef",
+          "type": "task"
+        },
+        {
+          "id": "4fb4317f",
+          "type": "data"
+        },
+        {
+          "id": "dd40af24",
+          "type": "parameters"
+        }
+      ]
+    }
+  },
+  "selected_pipeline": "__default__"
+}

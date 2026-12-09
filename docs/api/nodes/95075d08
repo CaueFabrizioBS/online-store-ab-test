@@ -1,0 +1,13 @@
+{
+  "code": "def clean_orders(orders: pd.DataFrame) -> pd.DataFrame:\n    # SQL: finds the users that bought in both groups and leaves their orders out\n    con = duckdb.connect()\n    con.register('orders', orders)\n    query = \"\"\"\n        WITH users_in_both AS (\n            SELECT visitorId\n            FROM orders\n            GROUP BY visitorId\n            HAVING COUNT(DISTINCT \"group\") > 1\n        )\n        SELECT\n            transactionId AS transaction_id,\n            visitorId AS visitor_id,\n            date,\n            revenue,\n            \"group\"\n        FROM orders\n        WHERE visitorId NOT IN (SELECT visitorId FROM users_in_both)\n    \"\"\"\n    return con.sql(query).df()\n",
+  "filepath": "repo/pipeline/src/ab_test/pipelines/data_processing/nodes.py",
+  "parameters": {},
+  "run_command": "kedro run --to-nodes='clean_orders'",
+  "inputs": [
+    "orders_raw"
+  ],
+  "outputs": [
+    "orders_clean"
+  ],
+  "preview": null
+}

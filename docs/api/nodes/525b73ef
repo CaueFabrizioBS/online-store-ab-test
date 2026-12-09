@@ -1,0 +1,16 @@
+{
+  "code": "def find_anomalies(orders: pd.DataFrame, percentile: int) -> pd.DataFrame:\n    orders_by_user = orders.groupby('visitor_id')['transaction_id'].count()\n    orders_limit = np.percentile(orders_by_user, percentile)\n    revenue_limit = np.percentile(orders['revenue'], percentile)\n\n    many_orders = pd.DataFrame({'visitor_id': orders_by_user[orders_by_user > orders_limit].index, 'reason': 'too many orders'})\n    expensive = pd.DataFrame({'visitor_id': orders[orders['revenue'] > revenue_limit]['visitor_id'].unique(), 'reason': 'expensive order'})\n\n    return pd.concat([many_orders, expensive]).drop_duplicates('visitor_id')\n",
+  "filepath": "repo/pipeline/src/ab_test/pipelines/anomalies/nodes.py",
+  "parameters": {
+    "anomaly_percentile": 99
+  },
+  "run_command": "kedro run --to-nodes='find_anomalies'",
+  "inputs": [
+    "orders_clean",
+    "params:anomaly_percentile"
+  ],
+  "outputs": [
+    "anomalous_users"
+  ],
+  "preview": null
+}
