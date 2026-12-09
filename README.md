@@ -1,3 +1,5 @@
+![Did version B really win?](images/cover.png)
+
 # Online store: which idea to test, and did the test work?
 
 [![Open the notebook](https://img.shields.io/badge/Open_the_notebook-nbviewer-F37626?logo=jupyter&logoColor=white)](https://nbviewer.org/github/CaueFabrizioBS/online-store-ab-test/blob/main/notebooks/ab_test_analysis.ipynb)
@@ -5,7 +7,7 @@
 
 An online store and its marketing team listed nine ideas to raise revenue. This project ranks them with the ICE and RICE frameworks, and then analyzes an A/B test that ran in August 2019 to decide if it should be stopped, and which group won.
 
-The analysis is done in a Jupyter notebook. The same steps are also built as a Kedro pipeline, with SQL (DuckDB) for the data preparation and the cumulative metrics.
+The analysis is done in a Jupyter notebook. The same steps are also built as a Kedro pipeline.
 
 ## What I found
 
@@ -36,30 +38,13 @@ The notebook is where the analysis is explained. The Kedro pipeline runs the sam
 
 | Pipeline | What it does |
 |---|---|
-| `data_processing` | Removes the users who were in both groups (SQL) |
+| `data_processing` | Removes the users who were in both groups |
 | `prioritization` | ICE and RICE scores and rankings |
-| `cumulative` | Daily totals and cumulative metrics by group (SQL with window functions) |
+| `cumulative` | Daily totals and cumulative metrics by group |
 | `anomalies` | Users above the 99th percentile in orders per user or order value |
 | `statistical_tests` | Mann-Whitney tests with raw and filtered data, and revenue per visit |
 
 The **See the pipeline** button opens Kedro-Viz, a map of the whole pipeline where you can click each step to see its code and data.
-
-## Where SQL comes in
-
-The data comes in CSV files, so there's no database to connect to. DuckDB reads a pandas table as if it were a SQL table, which lets the queries run inside the pipeline. For example, the users who bought in both groups:
-
-```sql
-SELECT visitorId
-FROM orders
-GROUP BY visitorId
-HAVING COUNT(DISTINCT "group") > 1
-```
-
-The cumulative metrics use a window function, which adds the values day after day inside each group:
-
-```sql
-SUM(orders) OVER (PARTITION BY "group" ORDER BY date) AS orders
-```
 
 ## How to run it
 
@@ -81,14 +66,14 @@ online-store-ab-test/
 ├── notebooks/         # the analysis
 ├── pipeline/          # Kedro: config and code of the pipeline
 ├── docs/              # Kedro-Viz page shown by the button
-├── images/            # README images
+├── images/            # cover and README images
 ├── pyproject.toml     # tells Kedro this folder is a project
 └── requirements.txt
 ```
 
 ## Tools
 
-Python (pandas, NumPy, SciPy, matplotlib), Jupyter, SQL (DuckDB), Kedro and Kedro-Viz.
+Python (pandas, NumPy, SciPy, matplotlib), Jupyter, Kedro and Kedro-Viz.
 
 ---
 

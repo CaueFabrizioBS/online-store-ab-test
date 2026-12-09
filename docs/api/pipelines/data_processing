@@ -5,8 +5,8 @@
       "name": "clean_orders",
       "tags": [],
       "pipelines": [
-        "__default__",
-        "data_processing"
+        "data_processing",
+        "__default__"
       ],
       "type": "task",
       "modular_pipelines": null,
@@ -19,8 +19,8 @@
       "name": "orders_raw",
       "tags": [],
       "pipelines": [
-        "__default__",
-        "data_processing"
+        "data_processing",
+        "__default__"
       ],
       "type": "data",
       "modular_pipelines": null,
@@ -40,11 +40,11 @@
       "name": "orders_clean",
       "tags": [],
       "pipelines": [
-        "anomalies",
-        "statistical_tests",
-        "data_processing",
         "cumulative",
-        "__default__"
+        "__default__",
+        "data_processing",
+        "anomalies",
+        "statistical_tests"
       ],
       "type": "data",
       "modular_pipelines": null,
@@ -61,12 +61,12 @@
   ],
   "edges": [
     {
-      "source": "8db6e878",
-      "target": "95075d08"
-    },
-    {
       "source": "95075d08",
       "target": "41ad8e34"
+    },
+    {
+      "source": "8db6e878",
+      "target": "95075d08"
     }
   ],
   "layers": [],
@@ -105,11 +105,11 @@
       "outputs": [],
       "children": [
         {
-          "id": "41ad8e34",
+          "id": "8db6e878",
           "type": "data"
         },
         {
-          "id": "8db6e878",
+          "id": "41ad8e34",
           "type": "data"
         },
         {

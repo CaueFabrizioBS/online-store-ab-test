@@ -5,8 +5,8 @@
       "name": "clean_orders",
       "tags": [],
       "pipelines": [
-        "__default__",
-        "data_processing"
+        "data_processing",
+        "__default__"
       ],
       "type": "task",
       "modular_pipelines": null,
@@ -19,8 +19,8 @@
       "name": "orders_raw",
       "tags": [],
       "pipelines": [
-        "__default__",
-        "data_processing"
+        "data_processing",
+        "__default__"
       ],
       "type": "data",
       "modular_pipelines": null,
@@ -40,11 +40,11 @@
       "name": "orders_clean",
       "tags": [],
       "pipelines": [
-        "anomalies",
-        "statistical_tests",
-        "data_processing",
         "cumulative",
-        "__default__"
+        "__default__",
+        "data_processing",
+        "anomalies",
+        "statistical_tests"
       ],
       "type": "data",
       "modular_pipelines": null,
@@ -119,8 +119,8 @@
       "name": "cumulative_metrics",
       "tags": [],
       "pipelines": [
-        "__default__",
-        "cumulative"
+        "cumulative",
+        "__default__"
       ],
       "type": "task",
       "modular_pipelines": null,
@@ -133,9 +133,9 @@
       "name": "visits_raw",
       "tags": [],
       "pipelines": [
-        "__default__",
+        "cumulative",
         "statistical_tests",
-        "cumulative"
+        "__default__"
       ],
       "type": "data",
       "modular_pipelines": null,
@@ -155,8 +155,8 @@
       "name": "cumulative_by_day",
       "tags": [],
       "pipelines": [
-        "__default__",
-        "cumulative"
+        "cumulative",
+        "__default__"
       ],
       "type": "data",
       "modular_pipelines": null,
@@ -164,7 +164,7 @@
         "stats": {
           "rows": 62,
           "columns": 7,
-          "file_size": 4749
+          "file_size": 4412
         },
         "styles": null
       },
@@ -207,8 +207,7 @@
       "tags": [],
       "pipelines": [
         "anomalies",
-        "__default__",
-        "statistical_tests"
+        "__default__"
       ],
       "type": "data",
       "modular_pipelines": null,
@@ -224,12 +223,47 @@
       "dataset_type": "pandas.csv_dataset.CSVDataset"
     },
     {
-      "id": "162075b9",
+      "id": "aef5bc76",
+      "name": "filter_anomalies",
+      "tags": [],
+      "pipelines": [
+        "anomalies",
+        "__default__"
+      ],
+      "type": "task",
+      "modular_pipelines": null,
+      "node_extras": null,
+      "parameters": {},
+      "full_name": "filter_anomalies"
+    },
+    {
+      "id": "7230072d",
+      "name": "orders_filtered",
+      "tags": [],
+      "pipelines": [
+        "statistical_tests",
+        "anomalies",
+        "__default__"
+      ],
+      "type": "data",
+      "modular_pipelines": null,
+      "node_extras": {
+        "stats": {
+          "rows": 986,
+          "columns": 5
+        },
+        "styles": null
+      },
+      "layer": null,
+      "dataset_type": "io.memory_dataset.MemoryDataset"
+    },
+    {
+      "id": "fafb4244",
       "name": "revenue_per_visit",
       "tags": [],
       "pipelines": [
-        "__default__",
-        "statistical_tests"
+        "statistical_tests",
+        "__default__"
       ],
       "type": "task",
       "modular_pipelines": null,
@@ -249,8 +283,8 @@
       "name": "revenue_per_visit",
       "tags": [],
       "pipelines": [
-        "__default__",
-        "statistical_tests"
+        "statistical_tests",
+        "__default__"
       ],
       "type": "data",
       "modular_pipelines": null,
@@ -266,12 +300,12 @@
       "dataset_type": "pandas.csv_dataset.CSVDataset"
     },
     {
-      "id": "fb3d271a",
+      "id": "a64a0252",
       "name": "run_tests",
       "tags": [],
       "pipelines": [
-        "__default__",
-        "statistical_tests"
+        "statistical_tests",
+        "__default__"
       ],
       "type": "task",
       "modular_pipelines": null,
@@ -286,8 +320,8 @@
       "name": "params:alpha",
       "tags": [],
       "pipelines": [
-        "__default__",
-        "statistical_tests"
+        "statistical_tests",
+        "__default__"
       ],
       "type": "parameters",
       "modular_pipelines": null,
@@ -300,8 +334,8 @@
       "name": "test_results",
       "tags": [],
       "pipelines": [
-        "__default__",
-        "statistical_tests"
+        "statistical_tests",
+        "__default__"
       ],
       "type": "data",
       "modular_pipelines": null,
@@ -319,76 +353,88 @@
   ],
   "edges": [
     {
-      "source": "41ad8e34",
-      "target": "fb3d271a"
-    },
-    {
       "source": "f9a2bad6",
-      "target": "fb3d271a"
-    },
-    {
-      "source": "162075b9",
-      "target": "4e4238e6"
-    },
-    {
-      "source": "4fb4317f",
-      "target": "fb3d271a"
-    },
-    {
-      "source": "fb3d271a",
-      "target": "cfa8a534"
-    },
-    {
-      "source": "41ad8e34",
-      "target": "c6caca45"
-    },
-    {
-      "source": "f9a2bad6",
-      "target": "c6caca45"
-    },
-    {
-      "source": "41ad8e34",
-      "target": "162075b9"
-    },
-    {
-      "source": "dd40af24",
-      "target": "525b73ef"
-    },
-    {
-      "source": "b9e49ae5",
-      "target": "fb3d271a"
-    },
-    {
-      "source": "41ad8e34",
-      "target": "525b73ef"
+      "target": "fafb4244"
     },
     {
       "source": "c6caca45",
       "target": "038b1251"
     },
     {
-      "source": "f9a2bad6",
-      "target": "162075b9"
+      "source": "41ad8e34",
+      "target": "525b73ef"
     },
     {
-      "source": "525b73ef",
-      "target": "4fb4317f"
+      "source": "b9e49ae5",
+      "target": "a64a0252"
+    },
+    {
+      "source": "7230072d",
+      "target": "fafb4244"
+    },
+    {
+      "source": "41ad8e34",
+      "target": "c6caca45"
+    },
+    {
+      "source": "f9a2bad6",
+      "target": "a64a0252"
+    },
+    {
+      "source": "f9a2bad6",
+      "target": "c6caca45"
+    },
+    {
+      "source": "41ad8e34",
+      "target": "fafb4244"
+    },
+    {
+      "source": "41ad8e34",
+      "target": "aef5bc76"
     },
     {
       "source": "8db6e878",
       "target": "95075d08"
     },
     {
+      "source": "fafb4244",
+      "target": "4e4238e6"
+    },
+    {
+      "source": "dd40af24",
+      "target": "525b73ef"
+    },
+    {
+      "source": "4fb4317f",
+      "target": "aef5bc76"
+    },
+    {
+      "source": "7230072d",
+      "target": "a64a0252"
+    },
+    {
       "source": "485ba94b",
       "target": "a7b462ad"
     },
     {
-      "source": "4fb4317f",
-      "target": "162075b9"
-    },
-    {
       "source": "95075d08",
       "target": "41ad8e34"
+    },
+    {
+      "source": "41ad8e34",
+      "target": "a64a0252"
+    },
+    {
+      "source": "525b73ef",
+      "target": "4fb4317f"
+    },
+    {
+      "source": "aef5bc76",
+      "target": "7230072d"
+    },
+    {
+      "source": "a64a0252",
+      "target": "cfa8a534"
     },
     {
       "source": "a7b462ad",
@@ -431,71 +477,11 @@
       "outputs": [],
       "children": [
         {
-          "id": "cfa8a534",
-          "type": "data"
-        },
-        {
-          "id": "8db6e878",
-          "type": "data"
-        },
-        {
-          "id": "a7b462ad",
-          "type": "task"
-        },
-        {
-          "id": "95075d08",
-          "type": "task"
-        },
-        {
-          "id": "4e4238e6",
-          "type": "data"
-        },
-        {
-          "id": "162075b9",
-          "type": "task"
-        },
-        {
-          "id": "4a062809",
-          "type": "data"
-        },
-        {
-          "id": "b9e49ae5",
-          "type": "data"
-        },
-        {
-          "id": "c6caca45",
-          "type": "task"
-        },
-        {
-          "id": "b9e49ae5",
-          "type": "parameters"
-        },
-        {
-          "id": "485ba94b",
-          "type": "data"
-        },
-        {
-          "id": "038b1251",
-          "type": "data"
-        },
-        {
-          "id": "dd40af24",
-          "type": "data"
-        },
-        {
           "id": "41ad8e34",
           "type": "data"
         },
         {
-          "id": "f9a2bad6",
-          "type": "data"
-        },
-        {
-          "id": "fb3d271a",
-          "type": "task"
-        },
-        {
-          "id": "525b73ef",
+          "id": "a64a0252",
           "type": "task"
         },
         {
@@ -503,8 +489,76 @@
           "type": "data"
         },
         {
+          "id": "485ba94b",
+          "type": "data"
+        },
+        {
+          "id": "c6caca45",
+          "type": "task"
+        },
+        {
+          "id": "95075d08",
+          "type": "task"
+        },
+        {
+          "id": "8db6e878",
+          "type": "data"
+        },
+        {
+          "id": "038b1251",
+          "type": "data"
+        },
+        {
+          "id": "cfa8a534",
+          "type": "data"
+        },
+        {
+          "id": "aef5bc76",
+          "type": "task"
+        },
+        {
+          "id": "b9e49ae5",
+          "type": "parameters"
+        },
+        {
           "id": "dd40af24",
           "type": "parameters"
+        },
+        {
+          "id": "b9e49ae5",
+          "type": "data"
+        },
+        {
+          "id": "dd40af24",
+          "type": "data"
+        },
+        {
+          "id": "4e4238e6",
+          "type": "data"
+        },
+        {
+          "id": "f9a2bad6",
+          "type": "data"
+        },
+        {
+          "id": "4a062809",
+          "type": "data"
+        },
+        {
+          "id": "525b73ef",
+          "type": "task"
+        },
+        {
+          "id": "a7b462ad",
+          "type": "task"
+        },
+        {
+          "id": "fafb4244",
+          "type": "task"
+        },
+        {
+          "id": "7230072d",
+          "type": "data"
         }
       ]
     }

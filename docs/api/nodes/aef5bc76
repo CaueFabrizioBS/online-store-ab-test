@@ -1,0 +1,14 @@
+{
+  "code": "def filter_anomalies(orders: pd.DataFrame, anomalies: pd.DataFrame) -> pd.DataFrame:\n    return orders[~orders['visitor_id'].isin(anomalies['visitor_id'])]\n",
+  "filepath": "repo/pipeline/src/ab_test/pipelines/anomalies/nodes.py",
+  "parameters": {},
+  "run_command": "kedro run --to-nodes='filter_anomalies'",
+  "inputs": [
+    "orders_clean",
+    "anomalous_users"
+  ],
+  "outputs": [
+    "orders_filtered"
+  ],
+  "preview": null
+}

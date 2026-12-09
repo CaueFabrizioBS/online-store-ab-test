@@ -59,12 +59,12 @@
   ],
   "edges": [
     {
-      "source": "a7b462ad",
-      "target": "4a062809"
-    },
-    {
       "source": "485ba94b",
       "target": "a7b462ad"
+    },
+    {
+      "source": "a7b462ad",
+      "target": "4a062809"
     }
   ],
   "layers": [],
@@ -103,16 +103,16 @@
       "outputs": [],
       "children": [
         {
+          "id": "485ba94b",
+          "type": "data"
+        },
+        {
           "id": "4a062809",
           "type": "data"
         },
         {
           "id": "a7b462ad",
           "type": "task"
-        },
-        {
-          "id": "485ba94b",
-          "type": "data"
         }
       ]
     }

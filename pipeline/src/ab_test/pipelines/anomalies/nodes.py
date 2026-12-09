@@ -11,3 +11,7 @@ def find_anomalies(orders: pd.DataFrame, percentile: int) -> pd.DataFrame:
     expensive = pd.DataFrame({'visitor_id': orders[orders['revenue'] > revenue_limit]['visitor_id'].unique(), 'reason': 'expensive order'})
 
     return pd.concat([many_orders, expensive]).drop_duplicates('visitor_id')
+
+
+def filter_anomalies(orders: pd.DataFrame, anomalies: pd.DataFrame) -> pd.DataFrame:
+    return orders[~orders['visitor_id'].isin(anomalies['visitor_id'])]

@@ -1,0 +1,18 @@
+{
+  "code": "def run_tests(orders: pd.DataFrame, visits: pd.DataFrame, orders_filtered: pd.DataFrame, alpha: float) -> pd.DataFrame:\n    results = []\n\n    for data_name, df in {'raw': orders, 'filtered': orders_filtered}.items():\n        sample_a = conversion_sample(df, visits, 'A')\n        sample_b = conversion_sample(df, visits, 'B')\n        revenue_a = df[df['group'] == 'A']['revenue']\n        revenue_b = df[df['group'] == 'B']['revenue']\n\n        for metric, a, b in [('conversion', sample_a, sample_b), ('average order size', revenue_a, revenue_b)]:\n            p_value = st.mannwhitneyu(a, b, alternative='two-sided').pvalue\n            results.append({\n                'metric': metric,\n                'data': data_name,\n                'p_value': round(p_value, 4),\n                'b_vs_a': round(b.mean() / a.mean() - 1, 3),\n                'significant': p_value < alpha,\n            })\n\n    return pd.DataFrame(results)\n",
+  "filepath": "repo/pipeline/src/ab_test/pipelines/statistical_tests/nodes.py",
+  "parameters": {
+    "alpha": 0.05
+  },
+  "run_command": "kedro run --to-nodes='run_tests'",
+  "inputs": [
+    "orders_clean",
+    "visits_raw",
+    "orders_filtered",
+    "params:alpha"
+  ],
+  "outputs": [
+    "test_results"
+  ],
+  "preview": null
+}

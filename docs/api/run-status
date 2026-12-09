@@ -1,32 +1,37 @@
 {
   "nodes": {
     "95075d08": {
-      "duration": 1.2729313419999926,
+      "duration": 0.008552159999999809,
       "status": "success",
       "error": null
     },
     "a7b462ad": {
-      "duration": 0.008578874999983555,
+      "duration": 0.0026396350000004176,
       "status": "success",
       "error": null
     },
     "c6caca45": {
-      "duration": 0.03570620600001462,
+      "duration": 0.012671630999999905,
       "status": "success",
       "error": null
     },
     "525b73ef": {
-      "duration": 0.00909552099997768,
+      "duration": 0.0028260669999999877,
       "status": "success",
       "error": null
     },
-    "162075b9": {
-      "duration": 0.00667967600000452,
+    "aef5bc76": {
+      "duration": 0.0011317800000005818,
       "status": "success",
       "error": null
     },
-    "fb3d271a": {
-      "duration": 0.019382998000025964,
+    "fafb4244": {
+      "duration": 0.0020290549999995022,
+      "status": "success",
+      "error": null
+    },
+    "a64a0252": {
+      "duration": 0.014830328999999587,
       "status": "success",
       "error": null
     }
@@ -64,7 +69,7 @@
     },
     "038b1251": {
       "name": "cumulative_by_day",
-      "size": 4749,
+      "size": 4412,
       "status": "success",
       "error": null
     },
@@ -77,6 +82,12 @@
     "4fb4317f": {
       "name": "anomalous_users",
       "size": 445,
+      "status": "success",
+      "error": null
+    },
+    "7230072d": {
+      "name": "orders_filtered",
+      "size": 0,
       "status": "success",
       "error": null
     },
@@ -100,10 +111,10 @@
     }
   },
   "pipeline": {
-    "run_id": "415357f5-8fe0-476d-8412-39d8a95faf0d",
-    "start_time": "2026-12-09T03:18:13.831519+00:00",
-    "end_time": "2026-12-09T03:18:15.254440+00:00",
-    "duration": 1.422921,
+    "run_id": "9a9a6f41-fe38-4f7d-ae73-4164fe1cf51e",
+    "start_time": "2026-12-09T13:19:48.002552+00:00",
+    "end_time": "2026-12-09T13:19:48.096225+00:00",
+    "duration": 0.093673,
     "status": "success",
     "error": null
   }

@@ -1,25 +1,11 @@
-import duckdb
 import pandas as pd
 
 
 def clean_orders(orders: pd.DataFrame) -> pd.DataFrame:
-    # SQL: finds the users that bought in both groups and leaves their orders out
-    con = duckdb.connect()
-    con.register('orders', orders)
-    query = """
-        WITH users_in_both AS (
-            SELECT visitorId
-            FROM orders
-            GROUP BY visitorId
-            HAVING COUNT(DISTINCT "group") > 1
-        )
-        SELECT
-            transactionId AS transaction_id,
-            visitorId AS visitor_id,
-            date,
-            revenue,
-            "group"
-        FROM orders
-        WHERE visitorId NOT IN (SELECT visitorId FROM users_in_both)
-    """
-    return con.sql(query).df()
+    orders = orders.rename(columns={'transactionId': 'transaction_id', 'visitorId': 'visitor_id'})
+
+    # Users that bought in both groups saw the two versions of the site, so their orders are left out
+    groups_per_user = orders.groupby('visitor_id')['group'].nunique()
+    users_in_both = groups_per_user[groups_per_user > 1].index
+
+    return orders[~orders['visitor_id'].isin(users_in_both)]

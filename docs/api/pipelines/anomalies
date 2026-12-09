@@ -5,11 +5,11 @@
       "name": "orders_clean",
       "tags": [],
       "pipelines": [
-        "anomalies",
-        "statistical_tests",
-        "data_processing",
         "cumulative",
-        "__default__"
+        "__default__",
+        "data_processing",
+        "anomalies",
+        "statistical_tests"
       ],
       "type": "data",
       "modular_pipelines": null,
@@ -59,8 +59,7 @@
       "tags": [],
       "pipelines": [
         "anomalies",
-        "__default__",
-        "statistical_tests"
+        "__default__"
       ],
       "type": "data",
       "modular_pipelines": null,
@@ -74,6 +73,41 @@
       },
       "layer": null,
       "dataset_type": "pandas.csv_dataset.CSVDataset"
+    },
+    {
+      "id": "aef5bc76",
+      "name": "filter_anomalies",
+      "tags": [],
+      "pipelines": [
+        "anomalies",
+        "__default__"
+      ],
+      "type": "task",
+      "modular_pipelines": null,
+      "node_extras": null,
+      "parameters": {},
+      "full_name": "filter_anomalies"
+    },
+    {
+      "id": "7230072d",
+      "name": "orders_filtered",
+      "tags": [],
+      "pipelines": [
+        "statistical_tests",
+        "anomalies",
+        "__default__"
+      ],
+      "type": "data",
+      "modular_pipelines": null,
+      "node_extras": {
+        "stats": {
+          "rows": 986,
+          "columns": 5
+        },
+        "styles": null
+      },
+      "layer": null,
+      "dataset_type": "io.memory_dataset.MemoryDataset"
     }
   ],
   "edges": [
@@ -82,12 +116,24 @@
       "target": "525b73ef"
     },
     {
+      "source": "41ad8e34",
+      "target": "aef5bc76"
+    },
+    {
       "source": "525b73ef",
       "target": "4fb4317f"
     },
     {
+      "source": "aef5bc76",
+      "target": "7230072d"
+    },
+    {
       "source": "dd40af24",
       "target": "525b73ef"
+    },
+    {
+      "source": "4fb4317f",
+      "target": "aef5bc76"
     }
   ],
   "layers": [],
@@ -126,24 +172,32 @@
       "outputs": [],
       "children": [
         {
+          "id": "dd40af24",
+          "type": "data"
+        },
+        {
           "id": "41ad8e34",
           "type": "data"
         },
         {
-          "id": "525b73ef",
+          "id": "aef5bc76",
           "type": "task"
-        },
-        {
-          "id": "4fb4317f",
-          "type": "data"
         },
         {
           "id": "dd40af24",
           "type": "parameters"
         },
         {
-          "id": "dd40af24",
+          "id": "4fb4317f",
           "type": "data"
+        },
+        {
+          "id": "7230072d",
+          "type": "data"
+        },
+        {
+          "id": "525b73ef",
+          "type": "task"
         }
       ]
     }

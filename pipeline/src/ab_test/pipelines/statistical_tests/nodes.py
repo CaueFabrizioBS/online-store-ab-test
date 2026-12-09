@@ -10,11 +10,10 @@ def conversion_sample(orders: pd.DataFrame, visits: pd.DataFrame, group: str) ->
     return pd.concat([orders_per_user, pd.Series(0, index=np.arange(visits_without_orders))])
 
 
-def run_tests(orders: pd.DataFrame, visits: pd.DataFrame, anomalous_users: pd.DataFrame, alpha: float) -> pd.DataFrame:
-    filtered = orders[~orders['visitor_id'].isin(anomalous_users['visitor_id'])]
+def run_tests(orders: pd.DataFrame, visits: pd.DataFrame, orders_filtered: pd.DataFrame, alpha: float) -> pd.DataFrame:
     results = []
 
-    for data_name, df in {'raw': orders, 'filtered': filtered}.items():
+    for data_name, df in {'raw': orders, 'filtered': orders_filtered}.items():
         sample_a = conversion_sample(df, visits, 'A')
         sample_b = conversion_sample(df, visits, 'B')
         revenue_a = df[df['group'] == 'A']['revenue']
@@ -33,11 +32,10 @@ def run_tests(orders: pd.DataFrame, visits: pd.DataFrame, anomalous_users: pd.Da
     return pd.DataFrame(results)
 
 
-def revenue_per_visit(orders: pd.DataFrame, visits: pd.DataFrame, anomalous_users: pd.DataFrame) -> pd.DataFrame:
-    filtered = orders[~orders['visitor_id'].isin(anomalous_users['visitor_id'])]
+def revenue_per_visit(orders: pd.DataFrame, visits: pd.DataFrame, orders_filtered: pd.DataFrame) -> pd.DataFrame:
     visits_by_group = visits.groupby('group')['visits'].sum()
 
     return pd.DataFrame({
         'raw': orders.groupby('group')['revenue'].sum() / visits_by_group,
-        'filtered': filtered.groupby('group')['revenue'].sum() / visits_by_group,
+        'filtered': orders_filtered.groupby('group')['revenue'].sum() / visits_by_group,
     }).round(2)

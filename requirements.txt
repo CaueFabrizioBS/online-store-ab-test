@@ -5,9 +5,6 @@ scipy==1.18.0
 matplotlib==3.11.0
 seaborn==0.13.2
 
-# SQL on the CSV files
-duckdb==2.0.1
-
 # Kedro pipeline
 kedro==1.8.0
 kedro-datasets[pandas-csvdataset]==10.0.0

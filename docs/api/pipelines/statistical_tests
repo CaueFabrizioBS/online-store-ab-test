@@ -5,11 +5,11 @@
       "name": "orders_clean",
       "tags": [],
       "pipelines": [
-        "anomalies",
-        "statistical_tests",
-        "data_processing",
         "cumulative",
-        "__default__"
+        "__default__",
+        "data_processing",
+        "anomalies",
+        "statistical_tests"
       ],
       "type": "data",
       "modular_pipelines": null,
@@ -28,9 +28,9 @@
       "name": "visits_raw",
       "tags": [],
       "pipelines": [
-        "__default__",
+        "cumulative",
         "statistical_tests",
-        "cumulative"
+        "__default__"
       ],
       "type": "data",
       "modular_pipelines": null,
@@ -46,34 +46,33 @@
       "dataset_type": "pandas.csv_dataset.CSVDataset"
     },
     {
-      "id": "4fb4317f",
-      "name": "anomalous_users",
+      "id": "7230072d",
+      "name": "orders_filtered",
       "tags": [],
       "pipelines": [
+        "statistical_tests",
         "anomalies",
-        "__default__",
-        "statistical_tests"
+        "__default__"
       ],
       "type": "data",
       "modular_pipelines": null,
       "node_extras": {
         "stats": {
-          "rows": 16,
-          "columns": 2,
-          "file_size": 445
+          "rows": 986,
+          "columns": 5
         },
         "styles": null
       },
       "layer": null,
-      "dataset_type": "pandas.csv_dataset.CSVDataset"
+      "dataset_type": "io.memory_dataset.MemoryDataset"
     },
     {
-      "id": "162075b9",
+      "id": "fafb4244",
       "name": "revenue_per_visit",
       "tags": [],
       "pipelines": [
-        "__default__",
-        "statistical_tests"
+        "statistical_tests",
+        "__default__"
       ],
       "type": "task",
       "modular_pipelines": null,
@@ -93,8 +92,8 @@
       "name": "revenue_per_visit",
       "tags": [],
       "pipelines": [
-        "__default__",
-        "statistical_tests"
+        "statistical_tests",
+        "__default__"
       ],
       "type": "data",
       "modular_pipelines": null,
@@ -110,12 +109,12 @@
       "dataset_type": "pandas.csv_dataset.CSVDataset"
     },
     {
-      "id": "fb3d271a",
+      "id": "a64a0252",
       "name": "run_tests",
       "tags": [],
       "pipelines": [
-        "__default__",
-        "statistical_tests"
+        "statistical_tests",
+        "__default__"
       ],
       "type": "task",
       "modular_pipelines": null,
@@ -130,8 +129,8 @@
       "name": "params:alpha",
       "tags": [],
       "pipelines": [
-        "__default__",
-        "statistical_tests"
+        "statistical_tests",
+        "__default__"
       ],
       "type": "parameters",
       "modular_pipelines": null,
@@ -144,8 +143,8 @@
       "name": "test_results",
       "tags": [],
       "pipelines": [
-        "__default__",
-        "statistical_tests"
+        "statistical_tests",
+        "__default__"
       ],
       "type": "data",
       "modular_pipelines": null,
@@ -163,40 +162,40 @@
   ],
   "edges": [
     {
-      "source": "4fb4317f",
-      "target": "162075b9"
-    },
-    {
       "source": "41ad8e34",
-      "target": "fb3d271a"
-    },
-    {
-      "source": "f9a2bad6",
-      "target": "fb3d271a"
-    },
-    {
-      "source": "41ad8e34",
-      "target": "162075b9"
+      "target": "fafb4244"
     },
     {
       "source": "b9e49ae5",
-      "target": "fb3d271a"
+      "target": "a64a0252"
+    },
+    {
+      "source": "7230072d",
+      "target": "fafb4244"
     },
     {
       "source": "f9a2bad6",
-      "target": "162075b9"
+      "target": "fafb4244"
     },
     {
-      "source": "162075b9",
+      "source": "41ad8e34",
+      "target": "a64a0252"
+    },
+    {
+      "source": "fafb4244",
       "target": "4e4238e6"
     },
     {
-      "source": "4fb4317f",
-      "target": "fb3d271a"
+      "source": "f9a2bad6",
+      "target": "a64a0252"
     },
     {
-      "source": "fb3d271a",
+      "source": "a64a0252",
       "target": "cfa8a534"
+    },
+    {
+      "source": "7230072d",
+      "target": "a64a0252"
     }
   ],
   "layers": [],
@@ -235,19 +234,11 @@
       "outputs": [],
       "children": [
         {
-          "id": "41ad8e34",
-          "type": "data"
+          "id": "fafb4244",
+          "type": "task"
         },
         {
-          "id": "f9a2bad6",
-          "type": "data"
-        },
-        {
-          "id": "b9e49ae5",
-          "type": "parameters"
-        },
-        {
-          "id": "b9e49ae5",
+          "id": "4e4238e6",
           "type": "data"
         },
         {
@@ -255,20 +246,28 @@
           "type": "data"
         },
         {
-          "id": "fb3d271a",
-          "type": "task"
-        },
-        {
-          "id": "4fb4317f",
+          "id": "41ad8e34",
           "type": "data"
         },
         {
-          "id": "4e4238e6",
+          "id": "b9e49ae5",
+          "type": "parameters"
+        },
+        {
+          "id": "a64a0252",
+          "type": "task"
+        },
+        {
+          "id": "f9a2bad6",
           "type": "data"
         },
         {
-          "id": "162075b9",
-          "type": "task"
+          "id": "7230072d",
+          "type": "data"
+        },
+        {
+          "id": "b9e49ae5",
+          "type": "data"
         }
       ]
     }
